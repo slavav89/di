@@ -1,0 +1,30 @@
+package lifecycle.beanpostprocessors;
+
+import org.springframework.beans.BeansException;
+import org.springframework.beans.factory.config.BeanPostProcessor;
+import org.springframework.stereotype.Component;
+import lifecycle.model.Product;
+
+@Component
+public class ProductBeanPostProcessor implements BeanPostProcessor {
+
+    public ProductBeanPostProcessor() {
+        System.out.println("0. Вызван конструктор ProductBeanPostProcessor");
+    }
+
+    public Object postProcessBeforeInitialization(Object bean, String beanName)
+            throws BeansException {
+        if (bean instanceof Product product) {
+            System.out.printf("3. BeanPostProcessBeforeInitialization: '%s'%n", product);
+        }
+        return bean;
+    }
+
+    public Object postProcessAfterInitialization(Object bean, String beanName)
+            throws BeansException {
+        if (bean instanceof Product product) {
+            System.out.printf("5. BeanPostProcessAfterInitialization: '%s'%n", product);
+        }
+        return bean;
+    }
+}

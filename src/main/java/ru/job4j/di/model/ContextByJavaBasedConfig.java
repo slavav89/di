@@ -10,6 +10,6 @@ public class ContextByJavaBasedConfig {
         ui.addStore("P A");
         ui.addStore("I M");
         ui.print();
-
+        context.close();
     }
 }
